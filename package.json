@@ -1,0 +1,6 @@
+{
+  "name": "radio-web",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "node dev.js", "test": "node check.js" }
+}
