@@ -7,7 +7,7 @@ The Radio app as a web app for the iPhone home screen. Plain HTML, CSS and JavaS
 - `npm run dev`: run locally at http://localhost:3000
   (SomaFM refuses pages on `localhost`, so those stations only play once published)
 - `npm test`: check every stream and feed
-- Push to `main`: publishes, when this repo is connected to the Vercel project
+- Push to `main`: publishes
 - `vercel --prod`: publish by hand
 
 To install on the iPhone: open the site in Safari, then Share > Add to Home Screen.
