@@ -7,6 +7,7 @@ export const feeds = {
   'rnz-national': rnzNational,
   'rnz-pacific': async () => nothing(), // RNZ doesn't openly publish this one's schedule
   'abc-rn': () => abcProgram('rn'),
+  'abc-newsradio': () => abcProgram('news'),
   'bbc-radio4': () => bbcSchedule('bbc_radio_fourfm'),
   'bbc-world-service': () => bbcSchedule('bbc_world_service'),
   'abc-doublej': () => abcPlays('doublej'),

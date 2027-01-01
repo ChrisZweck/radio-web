@@ -14,6 +14,8 @@ export const stations = [
     stream: 'https://rnz.streamguys1.com/pacific/pacific/playlist.m3u8' },
   { id: 'abc-rn', name: 'ABC Radio National', tagline: 'Ideas, science, arts and in-depth talk from Australia', category: 'talk', colors: ['#E8542E', '#8A2A12'],
     stream: 'https://streaming.abc-cdn.net.au/audio/hls/rnnsw.m3u8' },
+  { id: 'abc-newsradio', name: 'ABC NewsRadio', tagline: 'Live, continuous news from Australia', category: 'talk', colors: ['#1F4E79', '#0B1F33'],
+    stream: 'https://streaming.abc-cdn.net.au/audio/hls/newsradio.m3u8' },
   { id: 'bbc-radio4', name: 'BBC Radio 4', tagline: 'News, drama, comedy and documentaries', category: 'talk', colors: ['#1A5CF0', '#0036A8'],
     stream: 'https://as-hls-ww-live.akamaized.net/pool_55057080/live/ww/bbc_radio_fourfm/bbc_radio_fourfm.isml/bbc_radio_fourfm-audio%3d320000.norewind.m3u8' },
   { id: 'bbc-world-service', name: 'BBC World Service', tagline: 'International news around the clock', category: 'talk', colors: ['#C8102E', '#5C0715'],
