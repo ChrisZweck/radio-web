@@ -22,6 +22,8 @@ export const stations = [
     // This address can move, so the app also asks /api/stream for the current one.
     lookup: true,
     stream: 'https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/pc_hd_abr_v2/aks/bbc_world_service.m3u8' },
+  { id: 'wnyc', name: 'WNYC', tagline: 'News, culture and conversation from New York', category: 'talk', colors: ['#5B4B9A', '#241C47'],
+    stream: 'https://fm939.wnyc.org/wnycfm' },
 
   // Music
   { id: 'abc-doublej', name: 'Double J', tagline: 'Music from your past, present and future', category: 'music', colors: ['#3A3A3A', '#000000'],
@@ -32,6 +34,8 @@ export const stations = [
     stream: 'https://as-hls-ww-live.akamaized.net/pool_81827798/live/ww/bbc_6music/bbc_6music.isml/bbc_6music-audio%3d320000.norewind.m3u8' },
   { id: 'kexp', name: 'KEXP', tagline: 'Listener-powered radio from Seattle', category: 'music', colors: ['#F6A21E', '#8C5300'],
     stream: 'https://kexp.streamguys1.com/kexp160.aac' },
+  { id: 'kcrw', name: 'KCRW', tagline: 'New music, news and culture from Los Angeles', category: 'music', colors: ['#0092C8', '#003F57'],
+    stream: 'https://streams.kcrw.com/kcrw_mp3' },
   { id: 'fip', name: 'FIP', tagline: 'Eclectic music from Radio France, hardly any talk', category: 'music', colors: ['#E5007D', '#6B003A'],
     stream: 'https://stream.radiofrance.fr/fip/fip.m3u8' },
   { id: 'radio-paradise', name: 'Radio Paradise', tagline: 'Hand-picked eclectic mix, no ads', category: 'music', colors: ['#2E6DA4', '#123552'],

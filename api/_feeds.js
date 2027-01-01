@@ -10,10 +10,12 @@ export const feeds = {
   'abc-newsradio': () => abcProgram('news'),
   'bbc-radio4': () => bbcSchedule('bbc_radio_fourfm'),
   'bbc-world-service': () => bbcSchedule('bbc_world_service'),
+  'wnyc': wnyc,
   'abc-doublej': () => abcPlays('doublej'),
   'abc-triplej': () => abcPlays('triplej'),
   'bbc-6music': () => bbcMusic('bbc_6music'),
   'kexp': kexp,
+  'kcrw': kcrw,
   'fip': fip,
   'radio-paradise': radioParadise,
   'nts-1': () => nts('1'),
@@ -169,6 +171,39 @@ async function kexp() {
   // An "airbreak" on top means the DJ is talking.
   if (plays[0]?.play_type === 'airbreak') {
     return { ...nothing(), current: track({ title: 'DJ on air', subtitle: 'KEXP' }), listTitle: 'Recently played', list: tracks };
+  }
+  return recent(tracks);
+}
+
+async function wnyc() {
+  const { current_show: show } = await getJSON('https://api.wnyc.org/api/v1/whats_on/wnyc-fm939/');
+  if (!show?.title) return nothing();
+  return {
+    ...nothing(),
+    current: track({
+      title: decodeEntities(show.title),
+      detail: decodeEntities((show.description ?? '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim(),
+      artwork: show.fullImage?.url,
+    }),
+    start: date(show.iso_start), end: date(show.iso_end),
+  };
+}
+
+/** KCRW only lists songs during its music shows, so an old list means a news or talk programme is on. */
+async function kcrw() {
+  const plays = await getJSON('https://tracklist-api.kcrw.com/Simulcast/all/1?page_size=10');
+  const latest = plays[0];
+  if (!latest || Date.now() - date(latest.datetime) > 15 * 60000) return nothing();
+  const tracks = plays.filter(p => p.title && p.artist !== '[BREAK]').map(p => track({
+    title: p.title, subtitle: p.artist, detail: p.album, artwork: p.albumImageLarge, time: date(p.datetime),
+  }));
+  // A "[BREAK]" on top means the host is talking.
+  if (latest.artist === '[BREAK]') {
+    return {
+      ...nothing(),
+      current: track({ title: latest.program_title, subtitle: latest.host && `With ${latest.host}` }),
+      listTitle: 'Recently played', list: tracks,
+    };
   }
   return recent(tracks);
 }
