@@ -11,6 +11,7 @@ export const feeds = {
   'bbc-radio4': () => bbcSchedule('bbc_radio_fourfm'),
   'bbc-world-service': () => bbcSchedule('bbc_world_service'),
   'wnyc': wnyc,
+  'npr': async () => nothing(), // NPR doesn't openly publish this stream's schedule
   'abc-doublej': () => abcPlays('doublej'),
   'abc-triplej': () => abcPlays('triplej'),
   'bbc-6music': () => bbcMusic('bbc_6music'),

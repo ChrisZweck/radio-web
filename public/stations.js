@@ -24,6 +24,8 @@ export const stations = [
     stream: 'https://a.files.bbci.co.uk/ms6/live/3441A116-B12E-4D2F-ACA8-C1984642FA4B/audio/simulcast/hls/nonuk/pc_hd_abr_v2/aks/bbc_world_service.m3u8' },
   { id: 'wnyc', name: 'WNYC', tagline: 'News, culture and conversation from New York', category: 'talk', colors: ['#5B4B9A', '#241C47'],
     stream: 'https://fm939.wnyc.org/wnycfm' },
+  { id: 'npr', name: 'NPR', tagline: "News and talk from America's public radio network", category: 'talk', colors: ['#2D6CB5', '#122B4A'],
+    stream: 'https://npr-ice.streamguys1.com/live.mp3' },
 
   // Music
   { id: 'abc-doublej', name: 'Double J', tagline: 'Music from your past, present and future', category: 'music', colors: ['#3A3A3A', '#000000'],
